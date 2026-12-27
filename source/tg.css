@@ -1,11 +1,10 @@
-/* ===== کانال بازی رباتی ===== */
-.robo{display:block}.tge{animation:tge 4s infinite}@keyframes tge{0%,94%{opacity:1}96%,98%{opacity:.1}}.tgl{animation:tgl 1.6s steps(2) infinite}@keyframes tgl{50%{opacity:.35}}
-.tgc,.tgs{--n:8px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));background:#17324a;color:#fff}
-.tgc{display:flex;align-items:center;gap:22px;width:100%;max-width:620px;padding:20px 26px;text-align:start;position:relative;z-index:2}.tgc .robo{width:112px;flex:none}.tgc b{display:block;font-size:1.35rem;line-height:1.5;color:#ffc93c}.tgc p{margin:2px 0 12px;line-height:1.8}
-.tgb{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;background:#ffc93c;color:#12283a;font-weight:800;font-size:1.1rem;text-decoration:none;box-shadow:inset 0 -5px #d99a1e}.tgb:hover,.tgb:focus-visible{background:#ffdb78}.tgb:active{box-shadow:inset 0 3px #d99a1e}
-.tgs{display:flex;align-items:center;gap:14px;padding:8px 26px 8px 30px;min-height:64px;text-decoration:none}.tgs .robo{height:58px;width:auto}.tgs b{display:block;font-size:1.15rem;line-height:1.5;color:#ffc93c}.tgs small{font-size:.9rem}.tgs:hover .robo,.tgc:hover .robo{transform:rotate(-5deg)}.robo{transition:transform .2s}
+/* ===== کانال بازی رباتی: دو لینک کوچک ===== */
+.robo{display:block;overflow:visible}.tge{animation:tge 4s infinite}.bl .tge{animation-delay:-1.7s}@keyframes tge{0%,94%{opacity:1}96%,98%{opacity:.1}}.tgl{animation:tgl 1.6s steps(2) infinite}.bl .tgl{animation-delay:-.8s}@keyframes tgl{50%{opacity:.35}}
+.tg{--c:#4db5ee;--d:#2a86bd}.bl{--c:#4fd1a5;--d:#2b9c78}
+.tgc{display:flex;flex-direction:column;align-items:center;gap:6px;width:fit-content;max-width:100%;margin:14px auto 0;position:relative;z-index:2}.tgc small{font-size:.92rem;line-height:1.6;padding:1px 12px;background:#12283a;color:#fff;text-align:center}
+.chb{display:flex;gap:16px;justify-content:center}
+.tgb{display:inline-flex;align-items:center;min-height:52px;text-decoration:none;color:#12283a;font-weight:800;font-size:1rem;line-height:1}
+.tgb .robo{height:52px;width:auto;flex:none;position:relative;z-index:1;margin-inline-end:-7px;transition:transform .15s;filter:drop-shadow(2px 2px 0 #12283a)}
+.tgb span{display:block;padding:7px 18px 9px 12px;margin-bottom:2px;background:var(--c);--n:4px;clip-path:polygon(0 var(--n),var(--n) var(--n),var(--n) 0,calc(100% - var(--n)) 0,calc(100% - var(--n)) var(--n),100% var(--n),100% calc(100% - var(--n)),calc(100% - var(--n)) calc(100% - var(--n)),calc(100% - var(--n)) 100%,var(--n) 100%,var(--n) calc(100% - var(--n)),0 calc(100% - var(--n)));box-shadow:inset 0 -4px var(--d)}
+.tgb:hover .robo,.tgb:focus-visible .robo{transform:translateY(-5px) rotate(-8deg)}.tgb:hover span{filter:brightness(1.1)}.tgb:active .robo{transform:translateY(2px)}
 .gfaq a{color:inherit;font-weight:800}
-@media(max-width:600px){.tgc{gap:12px;padding:18px 16px}.tgc .robo{width:80px}.tgc b{font-size:1.15rem}}
-/* دکمه‌های تلگرام و بله */
-.chb{display:flex;flex-wrap:wrap;gap:10px}.tgb{gap:8px;padding:6px 18px;background:#4db5ee;box-shadow:inset 0 -5px #2a86bd}.tgb:hover,.tgb:focus-visible{background:#79cbf7}.tgb:active{box-shadow:inset 0 3px #2a86bd}.tgb.bl{background:#4fd1a5;box-shadow:inset 0 -5px #2b9c78}.tgb.bl:hover,.tgb.bl:focus-visible{background:#7fe3c1}.tgb.bl:active{box-shadow:inset 0 3px #2b9c78}.tgb svg{width:22px;height:22px;flex:none}
-@media(max-width:600px){.tgs{flex-wrap:wrap;justify-content:center;padding:14px 18px;gap:8px 12px}.tgs .chb{flex-basis:100%;justify-content:center}}
