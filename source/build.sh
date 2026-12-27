@@ -16,11 +16,11 @@ html='''<!DOCTYPE html>
 <meta name="claude:search" content="A Persian, right-to-left two-player treasure hunt game for families. One player builds a mission with hiding places, puzzles, a printable cut-up map and a secret message. The other opens the mission link, solves puzzle cards, enters codes found on paper pieces at home and completes an illustrated map. Also: detective game, scavenger hunt, escape room.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a6c8f">
 <!-- Fonts: Lalezar, Vazirmatn (SIL Open Font License 1.1) -->
-<style id="css">'''+faces+r('style.css')+r('guide.css')+'''</style></head><body>
+<style id="css">'''+faces+r('style.css')+r('guide.css')+r('tg.css')+'''</style></head><body>
 <div id="bg"></div><div id="top"><button id="mute"></button><span class="tl"><button id="helpb"></button><button id="homeb" aria-label="صفحهٔ شروع"></button></span></div>
 <main id="app"></main><div id="print"></div><canvas id="fx" hidden></canvas><div id="toast" role="status"></div><div id="dlg" role="dialog" aria-modal="true" hidden></div>
 <script>{
-'''+r('engine.js')+r('art.js')+r('guide.js')+r('app.js').replace('__ONLINE__',sys.argv[1])+'''
+'''+r('engine.js')+r('art.js')+r('tg.js')+r('guide.js')+r('app.js').replace('__ONLINE__',sys.argv[1])+'''
 }</script></body></html>'''
 open('/home/user/game/index.html','w',encoding='utf8').write(html);print(len(html))
 P
