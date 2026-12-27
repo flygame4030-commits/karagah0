@@ -1,4 +1,4 @@
-/* ===== کانال بازی رباتی: دو لینک کوچک ===== */
+/* ===== کانال گیم ربوتو: دو لینک کوچک ===== */
 .robo{display:block;overflow:visible}.tge{animation:tge 4s infinite}.bl .tge{animation-delay:-1.7s}@keyframes tge{0%,94%{opacity:1}96%,98%{opacity:.1}}.tgl{animation:tgl 1.6s steps(2) infinite}.bl .tgl{animation-delay:-.8s}@keyframes tgl{50%{opacity:.35}}
 .tg{--c:#4db5ee;--d:#2a86bd}.bl{--c:#4fd1a5;--d:#2b9c78}
 .tgc{display:flex;flex-direction:column;align-items:center;gap:6px;width:fit-content;max-width:100%;margin:14px auto 0;position:relative;z-index:2}.tgc small{font-size:.92rem;line-height:1.6;padding:1px 12px;background:#12283a;color:#fff;text-align:center}
