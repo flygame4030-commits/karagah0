@@ -2,7 +2,7 @@
 
 **بازی آنلاین:** https://flygame4030-commits.github.io/karagah0/
 
-**کانال بازی رباتی:** [تلگرام](https://t.me/GameRoboto1) و [بله](https://ble.ir/gameroboto)
+**کانال بازی رباتی:** [تلگرام](https://t.me/GameRoboto1) و [بله](https://ble.ir/gamerobo)
 
 بازی معمایی دو نفره برای خانه: یک نفر نقشه و معما می‌سازد و پنهان می‌کند، یک نفر ردش را می‌گیرد.
 
