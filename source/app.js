@@ -26,9 +26,14 @@ function toast(t){const e=$('#toast');e.textContent=t;e.className='on';clearTime
 function ask(text,opts){const d=$('#dlg');d.innerHTML=`<div class="paper"><p>${text}</p><div class="row">${opts.map((o,i)=>`<button class="btn ${i?'alt':''}" data-k="${i}">${o[0]}</button>`).join('')}</div></div>`;d.hidden=false;$('button',d).focus();d.onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;d.hidden=true;SFX.tap();opts[b.dataset.k][1]?.()}}
 async function copy(t,box){try{await navigator.clipboard.writeText(t);SFX.pick();toast('کپی شد. حالا برای کارآگاه بفرست.')}catch(e){box.focus();box.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}toast(ok?'کپی شد. حالا برای کارآگاه بفرست.':'متن انتخاب شد. خودت آن را کپی کن.')}}
 const icon={mute:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path d="M16 9l5 6m0-6l-5 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',on:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z" fill="currentColor"/><path d="M16 8.5q3 3.500 0 7M18.500 6q5 6 0 12" stroke="currentColor" stroke-width="2.200" fill="none" stroke-linecap="round"/></svg>',home:'<svg viewBox="0 0 24 24"><path d="M12 3L2 12h3v9h5v-6h4v6h5v-9h3Z" fill="currentColor"/></svg>',lock:'<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.600"/><rect x="4" y="11" width="16" height="11" rx="3" fill="currentColor"/></svg>',ok:'<svg viewBox="0 0 24 24"><path d="M4 13l5 5L20 6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'};
-function bar(){const m=$('#mute');m.innerHTML=S.mute?icon.mute:icon.on;m.setAttribute('aria-label',S.mute?'وصل کردن صدا':'قطع صدا');m.setAttribute('aria-pressed',S.mute);$('#homeb').innerHTML=icon.home;$('#homeb').hidden=view==='home'}
+function bar(){const m=$('#mute');m.innerHTML=S.mute?icon.mute:icon.on;m.setAttribute('aria-label',S.mute?'وصل کردن صدا':'قطع صدا');m.setAttribute('aria-pressed',S.mute);$('#homeb').innerHTML=icon.home;$('#homeb').hidden=view==='home';const h=$('#helpb'),w=view==='home';h.className=w?'w':'';h.textContent=w?(S.seen?'راهنما':'اولین بار است؟ راهنما'):'؟';h.setAttribute('aria-label',w?h.textContent:'راهنمای این صفحه')}
 $('#mute').onclick=()=>{S.mute=!S.mute;save();bar();SFX.pick()};
 $('#homeb').onclick=()=>{SFX.tap();go('home')};
+/* ===== راهنما ===== */
+const shutGuide=()=>{$('#dlg').hidden=true;$('#helpb').focus({preventScroll:true})};
+const guideBox=h=>{const d=$('#dlg');d.innerHTML=`<div class="paper guide">${h}</div>`;d.hidden=false;d.onclick=e=>{if(e.target===d)shutGuide()};$$('[data-gx]',d).forEach(b=>b.onclick=()=>{SFX.tap();shutGuide()});$('.btn',d)?.focus({preventScroll:true});return d};
+$('#helpb').onclick=()=>{SFX.tap();if(view==='home'){S.seen=true;save();bar();return guideFull('maker')}guideHere()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#dlg').hidden&&$('#dlg .guide'))shutGuide()});
 function go(v){view=v;setWorld();bar();$('#app').className='v-'+v;$('#app').innerHTML=V[v]();window.scrollTo(0,0);after[v]?.()}
 
 /* ===== معما روی صفحه ===== */
