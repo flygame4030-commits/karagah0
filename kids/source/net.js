@@ -2,7 +2,7 @@
    برنامه‌نویسی و پشتیبانی کد: azm.molaie@gmail.com
    فقط شمارش‌ها، شکلک، لقب و متن یادداشت فرستاده می‌شود. معماها، جواب‌ها و جای گنج هرگز از دستگاه بیرون نمی‌روند.
    تا وقتی NET_URL خالی است یا اینترنت نیست، این بخش‌ها دیده نمی‌شوند و بازی عادی کار می‌کند. */
-const NET_URL='__NET__',ADMIN_MAIL='flygame4030@gmail.com';
+const NET_URL='__NET__',ADMIN_MAIL='xgameroboto@gmail.com';
 const NET=(()=>{
   const K='karagah-net-1',FEW=20,q$=(s,e=document)=>e.querySelector(s),still=()=>document.body.classList.contains('calm')||matchMedia('(prefers-reduced-motion:reduce)').matches;
   const rid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');
