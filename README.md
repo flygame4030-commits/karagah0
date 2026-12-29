@@ -1,4 +1,4 @@
-# کارآگاه نقشهٔ گمشده، نسخهٔ ۱
+# گنج‌یاب، از مجموعهٔ کارآگاه نقشهٔ گمشده (۵ تا ۱۰ سال)
 
 **بازی آنلاین:** https://flygame4030-commits.github.io/karagah0/
 
@@ -8,4 +8,8 @@
 
 بازی یک فایل HTML است (`index.html`) و بدون سرور و ثبت‌نام کار می‌کند. کد خام در پوشهٔ `source` است. قلم‌ها با مجوز SIL Open Font License 1.1 هستند.
 
-نسخهٔ ۲: https://github.com/flygame4030-commits/karagah
+بازی‌های دیگر مجموعه:
+
+- **جوجه‌کارآگاه** (۳ تا ۵ سال): پوشهٔ `kids`، https://flygame4030-commits.github.io/karagah0/kids/
+- **پروندهٔ سری** (۱۱ سال به بالا): https://github.com/flygame4030-commits/karagah
+- انتخاب بازی از روی سن: https://flygame4030-commits.github.io/karagah/age/

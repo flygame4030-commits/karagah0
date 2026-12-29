@@ -17,7 +17,8 @@ def body(i):
     return re.sub(r'(id="|url\(#|href="#)',lambda m:m.group(1)+'k'+i+'-',s)
 pics='/* Fluent Emoji Flat, (c) Microsoft Corporation, MIT License: https://github.com/microsoft/fluentui-emoji */\nconst PIC='+json.dumps({i:body(i) for i in ids})+';\n'
 html='''<!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>کارآگاه نقشهٔ گمشده، نسخهٔ کودکان</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>جوجه‌کارآگاه | کارآگاه نقشهٔ گمشده</title>
+<meta property="og:title" content="جوجه‌کارآگاه، ۳ تا ۵ سال"><meta property="og:description" content="بازی گنج‌یابی خانگی برای ۳ تا ۵ سال، همراه مامان یا بابا. رایگان و بدون ثبت‌نام.">
 <meta name="description" content="بازی گنج‌یابی خانگی برای کودکان ۳ تا ۵ سال همراه والدین">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a6c8f">
 <!-- Fonts: Lalezar, Vazirmatn (SIL Open Font License 1.1). Pictures: Fluent Emoji Flat (MIT, Microsoft Corporation) -->

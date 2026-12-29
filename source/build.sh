@@ -12,7 +12,8 @@ for n,p,w in(('Lalezar',L,'400'),('Vazir',V,'100 900')):
   for s,u in(('arabic',AR),('latin',LA)):faces+="@font-face{font-family:%s;font-weight:%s;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}\n"%(n,w,b(p%s),u)
 r=lambda f:open('/home/user/game/'+f,encoding='utf8').read()
 html='''<!DOCTYPE html>
-<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>کارآگاه نقشهٔ گمشده</title>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>گنج‌یاب | کارآگاه نقشهٔ گمشده</title>
+<meta property="og:title" content="گنج‌یاب، ۵ تا ۱۰ سال"><meta property="og:description" content="بازی گنج‌یابی دو نفره در خانه، برای ۵ تا ۱۰ سال. رایگان و بدون ثبت‌نام.">
 <meta name="claude:search" content="A Persian, right-to-left two-player treasure hunt game for families. One player builds a mission with hiding places, puzzles, a printable cut-up map and a secret message. The other opens the mission link, solves puzzle cards, enters codes found on paper pieces at home and completes an illustrated map. Also: detective game, scavenger hunt, escape room.">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a6c8f">
 <!-- Fonts: Lalezar, Vazirmatn (SIL Open Font License 1.1) -->
