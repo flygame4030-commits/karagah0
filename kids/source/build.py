@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""ساخت فایل نهایی: python3 build.py <آدرس آنلاین> <پوشهٔ قلم‌ها> <icons.json بستهٔ @iconify-json/fluent-emoji-flat> <خروجی>"""
+"""ساخت فایل نهایی: python3 build.py <آدرس آنلاین> <پوشهٔ قلم‌ها> <icons.json بستهٔ @iconify-json/fluent-emoji-flat> <خروجی> [نشانی حافظهٔ آنلاین]"""
 import base64,json,os,re,sys
-online,F,icons,out=sys.argv[1:5]
+online,F,icons,out=sys.argv[1:5];NETU=(sys.argv+[''])[5]
 here=os.path.dirname(os.path.abspath(__file__))
 r=lambda f:open(os.path.join(here,f),encoding='utf8').read()
 b=lambda p:base64.b64encode(open(os.path.join(F,p),'rb').read()).decode()
@@ -20,12 +20,14 @@ html='''<!DOCTYPE html>
 <html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>جوجه‌کارآگاه | کارآگاه نقشهٔ گمشده</title>
 <meta property="og:title" content="جوجه‌کارآگاه، ۳ تا ۵ سال"><meta property="og:description" content="بازی گنج‌یابی خانگی برای ۳ تا ۵ سال، همراه مامان یا بابا. رایگان و بدون ثبت‌نام.">
 <meta name="description" content="بازی گنج‌یابی خانگی برای کودکان ۳ تا ۵ سال همراه والدین">
+<meta name="author" content="azm.molaie@gmail.com">
+<!-- برنامه‌نویسی و پشتیبانی کد: azm.molaie@gmail.com -->
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a6c8f">
 <!-- Fonts: Lalezar, Vazirmatn (SIL Open Font License 1.1). Pictures: Fluent Emoji Flat (MIT, Microsoft Corporation) -->
-<style id="css">'''+faces+r('style.css')+r('tg.css')+r('kids.css')+'''</style></head><body>
+<style id="css">'''+faces+r('style.css')+r('tg.css')+r('kids.css')+r('net.css')+'''</style></head><body>
 <div id="bg"></div><div id="top"><button id="mute"></button><button id="homeb"></button></div>
 <main id="app"></main><div id="print"></div><canvas id="fx" hidden></canvas><div id="toast" role="status"></div><div id="dlg" role="dialog" aria-modal="true" hidden></div>
 <script>{
-'''+r('data.js')+pics+r('art.js')+r('tg.js')+r('kids.js').replace('__ONLINE__',online)+'''
+'''+r('data.js')+pics+r('art.js')+r('tg.js')+r('net.js').replace('__NET__',NETU)+r('kids.js').replace('__ONLINE__',online)+'''
 }</script></body></html>'''
 open(out,'w',encoding='utf8').write(html);print(len(html))

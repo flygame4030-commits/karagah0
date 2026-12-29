@@ -1,4 +1,6 @@
+/* ===== کارآگاه نقشهٔ گمشده، نسخهٔ کودکان. برنامه‌نویسی و پشتیبانی کد: azm.molaie@gmail.com ===== */
 /* ===== وضعیت و ذخیره ===== */
+const NET_V='k';
 const ONLINE='__ONLINE__',KEY='karagah-kids-1';
 const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
 const framed=window.top!==window.self||!!window.claude;
@@ -56,7 +58,7 @@ $('#mute').onclick=()=>{S.mute=!S.mute;save();bar();SFX.soft()};
  h.onpointerup=h.onpointerleave=h.onpointercancel=stop;h.oncontextmenu=e=>e.preventDefault();
  h.onclick=e=>{if(done)return;if(!kidView())return go('home');if(e.detail===0)return ask('<p>والد: از بازی بیرون برویم؟ بازی همین‌جا ذخیره می‌ماند.</p>',[['ادامهٔ بازی'],['بیرون برویم',()=>go('home')]]);toast('والد: برای خروج، دکمه را نگه دار.')}}
 let since=0;
-function go(v){since=Date.now();clearTimeout(timer);hush();busy=false;view=v;paint();bar();const a=$('#app');a.className='v-'+v;a.innerHTML=V[v]();scrollTo(0,0);spk();after[v]?.()}
+function go(v){since=Date.now();clearTimeout(timer);hush();busy=false;view=v;paint();bar();const a=$('#app');a.className='v-'+v;a.innerHTML=V[v]();scrollTo(0,0);spk();after[v]?.();NET.mount()}
 
 /* ===== آماده‌سازی والد ===== */
 const HEAD=['کارآگاه کوچولو چند ساله است؟','نقشه مال کدام دنیاست؟','تکه‌های نقشه را کجا قایم می‌کنی؟','جایزه چیست و کجاست؟','نقشه را چاپ کن و قایم کن'];
@@ -92,7 +94,7 @@ const spkB=t=>`<button class="spk" data-say="${t}" hidden aria-label="بلند �
 const bubble=(t,cls='')=>`<div class="talk ${cls}">${mascot(S.M.world)}<div class="bub"><p>${t}</p>${spkB(t)}</div></div>`;
 const small=()=>`<div class="mini-map">${kidMap(S.M.world,S.M.items,{lit:S.P.i,label:`${fa(S.P.i)} تکه از ${fa(S.M.items.length)} تکه پیدا شده`})}</div>`;
 const V={
- home:()=>{const P=S.P,on=S.M&&P&&P.ph!=='end';return`<header class="hero-t"><small class="fam">کارآگاه نقشهٔ گمشده</small><h1>جوجه‌کارآگاه</h1><p>برای کوچولوهای ۳ تا ۵ سال، همراه مامان یا بابا</p><a class="agel" href="https://flygame4030-commits.github.io/karagah/age/"${framed?' target="_blank" rel="noopener"':''}>مناسب ۳ تا ۵ سال <u>سن دیگری داری؟</u></a></header><div class="cover">${hero(0)}${hero(2)}${hero(1)}</div>${on?'<button class="btn big" data-resume>ادامهٔ بازی</button><button class="btn alt" data-new>یک بازی تازه بسازیم</button>':'<button class="btn big" data-new>والد هستم، بازی را آماده کنیم</button>'}<button class="mini" data-guide>چطور بازی کنیم؟</button>${tgCard('home')}`},
+ home:()=>{const P=S.P,on=S.M&&P&&P.ph!=='end';return`<header class="hero-t"><small class="fam">کارآگاه نقشهٔ گمشده</small><h1>جوجه‌کارآگاه</h1><p>برای کوچولوهای ۳ تا ۵ سال، همراه مامان یا بابا</p><a class="agel" href="https://flygame4030-commits.github.io/karagah/age/"${framed?' target="_blank" rel="noopener"':''}>مناسب ۳ تا ۵ سال <u>سن دیگری داری؟</u></a></header><div class="cover">${hero(0)}${hero(2)}${hero(1)}</div>${on?'<button class="btn big" data-resume>ادامهٔ بازی</button><button class="btn alt" data-new>یک بازی تازه بسازیم</button>':'<button class="btn big" data-new>والد هستم، بازی را آماده کنیم</button>'}<button class="mini" data-guide>چطور بازی کنیم؟</button>${NET.home()}${tgCard('home')}${NET.mail}`},
  setup,
  ready:()=>{const c=encodeMission(S.M);return`<h1>همه‌چیز آماده است!</h1><div class="paper kp ready">${hero(S.M.char)}<div><h2>حالا کودک را صدا بزن</h2><ul class="tips"><li>متن داخل حباب را تو بلند بخوان. کودک فقط روی عکس می‌زند.</li><li>عجله نکن. بعد از هر سؤال چند لحظه صبر کن تا فکر کند.</li><li>موقع گشتن بگو: سرد، گرم، گرم‌تر، داغ!</li><li>خسته شد؟ دکمهٔ خانه را بالای صفحه نگه دار و بیرون برو. بازی ذخیره می‌ماند.</li></ul><button class="btn big" data-begin>شروع کنیم!</button></div></div><details class="paper"><summary>می‌خواهم روی گوشی یا تبلت دیگری بازی کنیم</summary><p>این لینک را آنجا باز کن:</p><textarea id="lnk" rows="2" readonly dir="ltr" aria-label="لینک بازی">${link(c)}</textarea><div class="row"><button class="btn" data-copy>کپی لینک</button></div></details>${tgCard('send')}`},
  story:()=>`<div class="kid"><div class="mapbox">${kidMap(S.M.world,S.M.items,{lit:0,label:'نقشه، همهٔ تکه‌ها گم شده‌اند'})}</div>${bubble(TALE[S.M.world])}<button class="btn big" data-go="mini">برویم!</button></div>`,
@@ -100,7 +102,7 @@ const V={
  search:()=>{const q=S.M.items[S.P.i],m=MOVES[(S.M.seed+S.P.i)%MOVES.length],n=NAME[PLACES[q.p][0]];return`<div class="kid">${bubble(`${YES[S.P.i%YES.length]} تکه پیش ${n} است. ${m[1]}`)}<div class="run"><span class="mv">${pic(m[0])}</span><span class="goal">${pic(PLACES[q.p][0])}<b>${n}</b></span></div><button class="btn big" data-go="sign">پیدایش کردیم!</button><div class="par"><span><b>برای والد:</b> با هم بروید. نزدیک شد بگو «گرم»، دور شد بگو «سرد».</span></div></div>`},
  sign:()=>{const O=signOpts();return`<div class="kid">${small()}${bubble('روی کاغذت چه عکسی هست؟ همان را بزن.')}<div class="opts n${O.length}">${O.map(g=>`<button class="opt" data-sign="${g}" aria-label="${NAME[SIGNS[g]]}"><span class="one">${pic(SIGNS[g])}</span></button>`).join('')}</div><p class="fb" aria-live="polite"></p><div class="par"><span><b>برای والد:</b> کاغذ را کنار صفحه بگیر تا کودک مقایسه کند.</span><button class="mini" data-go="search">هنوز پیدا نکردیم</button></div></div>`},
  lit:()=>{const n=S.M.items.length,k=S.P.i,last=k>=n;return`<div class="kid"><div class="mapbox">${kidMap(S.M.world,S.M.items,{lit:k,fresh:k-1})}</div>${bubble(last?'هورا! نقشه کامل شد. حالا تکه‌های کاغذی را کنار هم بچین تا گنج پیدا شود.':`آفرین! ${NUM[k]} تا پیدا کردی. ${NUM[n-k]} تا مانده.`)}<button class="btn big" data-go="${last?'end':'mini'}">${last?'گنج کجاست؟':'برویم سراغ بعدی!'}</button></div>`},
- end:()=>{const p=PLACES[S.M.gold],n=NAME[p[0]];return`<div class="kid"><div class="treas"><svg class="chest" viewBox="-70 -104 140 114" aria-hidden="true">${chest(0,0,1,true)}</svg>${hero(S.M.char)}<span class="goal">${pic(p[0])}<b>${n}</b></span></div>${bubble(`گنج پیش ${n} است! ${PRIZE_SAY[S.M.prize]} آفرین کارآگاه!`)}<div class="par"><span><b>برای والد:</b> جایزه را گذاشته‌ای ${p[1]}. بعد از پیدا کردنش، گوشی را کنار بگذارید و با هم جشن بگیرید.</span><button class="mini" data-again>دوباره از اول</button><button class="mini" data-new>بازی تازه</button></div></div>`}
+ end:()=>{const p=PLACES[S.M.gold],n=NAME[p[0]];return`<div class="kid"><div class="treas"><svg class="chest" viewBox="-70 -104 140 114" aria-hidden="true">${chest(0,0,1,true)}</svg>${hero(S.M.char)}<span class="goal">${pic(p[0])}<b>${n}</b></span></div>${bubble(`گنج پیش ${n} است! ${PRIZE_SAY[S.M.prize]} آفرین کارآگاه!`)}<div class="par"><span><b>برای والد:</b> جایزه را گذاشته‌ای ${p[1]}. بعد از پیدا کردنش، گوشی را کنار بگذارید و با هم جشن بگیرید. ${NET.num()}</span><button class="mini" data-again>دوباره از اول</button><button class="mini" data-new>بازی تازه</button></div></div>`}
 };
 const after={quiz(){wrong=0},sign(){wrong=0},setup(){$('.trail .now')?.scrollIntoView({block:'nearest',inline:'center'})},lit(){SFX.open()},end(){SFX.win();party()}};
 let wrong=0;
@@ -119,11 +121,11 @@ $('#app').addEventListener('click',e=>{
   if(has('say'))return say(d.say);
   if(!has('opt')&&!has('sign'))SFX.tap();
   if(has('opt')){const p=now(),i=+d.opt;hush();if(i===p.ans)return good(b,()=>phase(S.P.ph==='place'?'search':'place'));const nm=p.opts[i].name;return miss(b,(nm?`این ${nm} است. `:'')+AGAIN[wrong%AGAIN.length],$$('.opt')[p.ans])}
-  if(has('sign')){const g=+d.sign,me=S.M.items[S.P.i].g,O=S.M.items.findIndex(q=>q.g===g);if(g===me)return good(b,()=>{S.P.i++;S.P.ph='lit';save();go('lit')});return miss(b,O>S.P.i?'اگر روی کاغذت همین است، نگهش دار! نوبت آن بعداً می‌رسد.':'به کاغذت نگاه کن. شکلش همین است؟',$(`[data-sign="${me}"]`))}
+  if(has('sign')){const g=+d.sign,me=S.M.items[S.P.i].g,O=S.M.items.findIndex(q=>q.g===g);if(g===me)return good(b,()=>{S.P.i++;if(S.P.i===S.M.items.length)NET.done();S.P.ph='lit';save();go('lit')});return miss(b,O>S.P.i?'اگر روی کاغذت همین است، نگهش دار! نوبت آن بعداً می‌رسد.':'به کاغذت نگاه کن. شکلش همین است؟',$(`[data-sign="${me}"]`))}
   if(has('help')){const p=now(),A=$$('.opt'),w=A.find((x,i)=>i!==p.ans&&!x.disabled);if(w&&A.filter(x=>!x.disabled).length>2){w.classList.add('no');w.disabled=true}else A[p.ans].classList.add('hint');return}
   if(has('other')){S.P.re++;save();return go('quiz')}
   if(has('go'))return phase(d.go);
-  if(has('begin'))return phase('story');
+  if(has('begin')){NET.play();return phase('story')}
   if(has('resume')){const h=S.P.ph;return go(h==='mini'||h==='place'?'quiz':h)}
   if(has('again')){S.P=freshP();S.M.seed=(S.M.seed+1)%4096;save();return go('ready')}
   if(has('new')){const f=()=>{D={...blank(),age:D.age,char:D.char,world:D.world};S.D=D;save();go('setup')};
